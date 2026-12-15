@@ -9,9 +9,9 @@ ENTRY = (
 
 
 def entry_text() -> str:
-    text = ENTRY.strip()
-    assert 1 <= len(text) < 140, len(text)
-    assert "\n" not in text
+    text = " ".join(ENTRY.split())
+    assert 1 <= len(text) <= 140, len(text)
+    assert text.isascii(), "status ping must scan cleanly on any phone"
     return text
 
 
